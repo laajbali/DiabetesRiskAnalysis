@@ -73,16 +73,16 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 **Acceptance criteria:**
 
-- [ ] `data/raw/` holds the original SAS transport file, unmodified
-- [ ] A script writes `data/processed/brfss2024_thin.parquet`
-- [ ] The Parquet file contains: a row id, `DIABETE4`, `DIABTYPE`, `_AGE80`, `HEIGHT3`, `WEIGHT2`, `_BMI5`, `EXERANY2`, `_SMOKER3`, `USENOW3`, `ECIGNOW3`, `_RFDRHV9`, `SEXVAR`, `SSBSUGR2`, and the weight column named in the codebook
-- [ ] The script prints row count and column names, and the row count is 40,000
-- [ ] README says the download URL and the command that rebuilds the Parquet file
+- [x] `data/raw/` holds the original SAS transport file, unmodified
+- [x] A script writes `data/processed/brfss2024_thin.parquet`
+- [x] The Parquet file contains: a row id, `DIABETE4`, `DIABTYPE`, `_AGE80`, `HEIGHT3`, `WEIGHT2`, `_BMI5`, `EXERANY2`, `_SMOKER3`, `USENOW3`, `ECIGNOW3`, `_RFDRHV9`, `SEXVAR`, `SSBSUGR2`, and the weight column named in the codebook
+- [x] The script prints row count and column names, and the row count is 40,000
+- [x] README says the download URL and the command that rebuilds the Parquet file
 
 **Verification:**
 
-- [ ] Manual check: rerunning the script replaces the Parquet file and prints the same row count
-- [ ] Manual check: the Parquet schema does not include the other BRFSS columns
+- [x] Manual check: rerunning the script replaces the Parquet file and prints the same row count
+- [x] Manual check: the Parquet schema does not include the other BRFSS columns
 
 **Dependencies:** Task 1, Task 2
 
@@ -100,15 +100,15 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 **Acceptance criteria:**
 
-- [ ] `reports/data_dictionary.md` has one row per thin-table column: meaning, valid values, codes that mean missing or refused, and whether the model may use it
-- [ ] `_BMI5` scale is confirmed (raw value versus implied decimals) with one worked example
-- [ ] `DIABTYPE` notes that the question was asked only in states that fielded the diabetes module
-- [ ] Weight column name matches the codebook
+- [x] `reports/data_dictionary.md` has one row per thin-table column: meaning, valid values, codes that mean missing or refused, and whether the model may use it
+- [x] `_BMI5` scale is confirmed (raw value versus implied decimals) with one worked example
+- [x] `DIABTYPE` notes that the question was asked only in states that fielded the diabetes module
+- [x] Weight column name matches the codebook
 
 **Verification:**
 
-- [ ] Manual check: each special code listed in the dictionary is visible in a value-count of the Parquet column
-- [ ] Manual check: a teammate who did not load the file can clean a column using only this dictionary
+- [x] Manual check: each special code listed in the dictionary is visible in a value-count of the Parquet column
+- [x] Manual check: a teammate who did not load the file can clean a column using only this dictionary
 
 **Dependencies:** Task 2, Task 3
 
@@ -120,22 +120,22 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Task 5: Implement cleaning as importable functions
 
-**Owner:** Latifah Alsulihem
+**Owner:** Nasser Abanmy
 
 **Description:** Turn the dictionary into functions other tasks import. Map non-answers to missing, apply the BMI scale, and build the three-class target. Height and weight are parsed only far enough to audit BMI, because their raw codes mix units.
 
 **Acceptance criteria:**
 
-- [ ] `prepare_table` returns a dataframe with `target` in {`no_diabetes`, `prediabetes`, `diabetes`} and main model columns `age`, `bmi`, `any_exercise`, `smoker_status`, `smokeless_tobacco`, `ecigarette`, `heavy_drinker`, `sex`, `sugar_drinks`
-- [ ] Pregnancy-only, don't know, refused, and blank `DIABETE4` values are not assigned a target class
-- [ ] Non-answer codes for every model input become missing, using the code lists in `reports/contract.md`
-- [ ] Tests cover at least: a yes/no/prediabetes mapping, a pregnancy-only row left unlabeled, a refused BMI becoming missing, and the BMI scale example from the dictionary
-- [ ] No notebook contains a second copy of these rules
+- [x] `prepare_table` returns a dataframe with `target` in {`no_diabetes`, `prediabetes`, `diabetes`} and main model columns `age`, `bmi`, `any_exercise`, `smoker_status`, `smokeless_tobacco`, `ecigarette`, `heavy_drinker`, `sex`, `sugar_drinks`
+- [x] Pregnancy-only, don't know, refused, and blank `DIABETE4` values are not assigned a target class
+- [x] Non-answer codes for every model input become missing, using the code lists in `reports/contract.md`
+- [x] Tests cover at least: a yes/no/prediabetes mapping, a pregnancy-only row left unlabeled, a refused BMI becoming missing, and the BMI scale example from the dictionary
+- [x] No notebook contains a second copy of these rules
 
 **Verification:**
 
-- [ ] Tests pass: `python -m pytest tests/test_clean.py`
-- [ ] Manual check: row counts of each target class are written to `reports/class_counts.csv`
+- [x] Tests pass: `python -m pytest tests/test_clean.py`
+- [x] Manual check: row counts of each target class are written to `reports/class_counts.csv`
 
 **Dependencies:** Task 2, Task 4
 
@@ -149,21 +149,21 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Task 6: Freeze the train, validation, and test ids
 
-**Owner:** Latifah Alsulihem
+**Owner:** Nasser Abanmy
 
 **Description:** Split labeled rows 60/20/20, stratified on `target`, with a fixed seed. Save the assignment so every model uses the same people. Unlabeled rows stay out of the split.
 
 **Acceptance criteria:**
 
-- [ ] `data/processed/split.csv` has `row_id` and `split` (`train`, `validation`, `test`)
-- [ ] Shares are 60/20/20 within a rounding tolerance of one percentage point, and each split's target mix matches the overall mix within one percentage point
-- [ ] The seed, the split fractions, and the 40,000-row sample size live in one config module named by the contract
-- [ ] Calling the split function twice on the same input returns the same ids
+- [x] `data/processed/split.csv` has `row_id` and `split` (`train`, `validation`, `test`)
+- [x] Shares are 60/20/20 within a rounding tolerance of one percentage point, and each split's target mix matches the overall mix within one percentage point
+- [x] The seed, the split fractions, and the 40,000-row sample size live in one config module named by the contract
+- [x] Calling the split function twice on the same input returns the same ids
 
 **Verification:**
 
-- [ ] Tests pass: `python -m pytest tests/test_split.py`
-- [ ] Manual check: deleting `split.csv` and rerunning the script recreates the same ids
+- [x] Tests pass: `python -m pytest tests/test_split.py`
+- [x] Manual check: deleting `split.csv` and rerunning the script recreates the same ids
 
 **Dependencies:** Task 2, Task 5
 
@@ -184,24 +184,26 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Task 7: Data-quality notebook and saved summary
 
+**Owner:** Abdulmalk Alnajem
+
 **Description:** Profile the thin table in a notebook, then save the conclusions as files. The notebook is the author's scratch work. The summary is what the team reads.
 
 **Acceptance criteria:**
 
-- [ ] `notebooks/01_data_quality.ipynb` shows missingness, target counts, and impossible values (for example BMI far outside a human range) using the cleaning functions
-- [ ] `reports/data_quality.md` states how many rows are unlabeled, how many labeled rows remain, and any column that is too missing to use
-- [ ] Figures cited in that note are saved under `reports/figures/`
+- [x] `notebooks/01_cleaning.ipynb` (named by the week-2 cleaning assignment) shows missingness, target counts, and impossible values (for example BMI far outside a human range) using the cleaning functions
+- [x] `reports/data_quality.md` states how many rows are unlabeled, how many labeled rows remain, and any column that is too missing to use
+- [x] Figures cited in that note are saved under `reports/figures/`
 
 **Verification:**
 
-- [ ] Manual check: the notebook runs from top to bottom on the Parquet file
-- [ ] Manual check: `reports/data_quality.md` numbers match `reports/class_counts.csv`
+- [x] Manual check: the notebook runs from top to bottom on the Parquet file
+- [x] Manual check: `reports/data_quality.md` numbers match `reports/class_counts.csv`
 
 **Dependencies:** Task 3, Task 5
 
 **Files likely touched:**
 
-- `notebooks/01_data_quality.ipynb`
+- `notebooks/01_cleaning.ipynb`
 - `reports/data_quality.md`
 - `reports/figures/`
 
@@ -209,20 +211,22 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Task 8: Relationship charts for age, body size, and activity
 
+**Owner:** Abdulmalk Alnajem
+
 **Description:** Answer the first half of the project question with weighted descriptive charts: how age, BMI, height, weight, and physical activity differ across the three diabetes statuses. This task does not fit a model.
 
 **Acceptance criteria:**
 
-- [ ] Rates and means that describe the survey use the weight column from the dictionary
-- [ ] Saved figures compare the three target classes on age, BMI, and exercise
-- [ ] A short height-and-weight note shows they track BMI, which is why the model does not also include them
-- [ ] `reports/relationships.md` states each comparison in a few sentences and links the figure files
-- [ ] The notebook imports cleaning from `src/diabetes_risk/` rather than recoding `DIABETE4` inline
+- [x] Rates and means that describe the survey use the weight column from the dictionary
+- [x] Saved figures compare the three target classes on age, BMI, and exercise
+- [x] A short height-and-weight note shows they track BMI, which is why the model does not also include them
+- [x] `reports/relationships.md` states each comparison in a few sentences and links the figure files
+- [x] The notebook imports cleaning from `src/diabetes_risk/` rather than recoding `DIABETE4` inline
 
 **Verification:**
 
-- [ ] Manual check: `notebooks/02_relationships.ipynb` runs from top to bottom
-- [ ] Manual check: every number in `reports/relationships.md` is reproducible from the saved table or figure
+- [x] Manual check: `notebooks/02_relationships.ipynb` runs from top to bottom
+- [x] Manual check: every number in `reports/relationships.md` is reproducible from the saved table or figure
 
 **Dependencies:** Task 5. Can run beside Tasks 9 and 10.
 
@@ -236,19 +240,21 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Task 9: Diabetes-type table for respondents with diabetes
 
+**Owner:** Bandar Alshahrani
+
 **Description:** Answer the second half of the project question. Among people who reported diabetes, summarize `DIABTYPE`, only on interviews where the diabetes module was used. Keep this separate from the classifier.
 
 **Acceptance criteria:**
 
-- [ ] The table is limited to `DIABETE4` diabetes and to rows where `DIABTYPE` was actually asked
-- [ ] Counts and weighted percents are saved to `reports/diabetes_type.csv` for each type code, including don't know and refused
-- [ ] `reports/diabetes_type.md` states how many interviews were excluded because the module was not fielded
-- [ ] The type labels match the codebook
+- [x] The table is limited to `DIABETE4` diabetes and to rows where `DIABTYPE` was actually asked
+- [x] Counts and weighted percents are saved to `reports/diabetes_type.csv` for each type code, including don't know and refused
+- [x] `reports/diabetes_type.md` states how many interviews were excluded because the module was not fielded
+- [x] The type labels match the codebook
 
 **Verification:**
 
-- [ ] Manual check: unweighted counts in the CSV equal a direct filter of the thin table
-- [ ] Manual check: the note does not describe type shares as a share of all 457,670 interviews
+- [x] Manual check: unweighted counts in the CSV equal a direct filter of the thin table
+- [x] Manual check: the note does not describe type shares as a share of all 457,670 interviews
 
 **Dependencies:** Task 3, Task 4. Can run beside Tasks 7 and 8.
 
@@ -262,26 +268,28 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Checkpoint: Descriptive answer
 
-- [ ] `reports/relationships.md` and `reports/diabetes_type.md` stand alone without a notebook
-- [ ] Weighted figures name the weight column
+- [x] `reports/relationships.md` and `reports/diabetes_type.md` stand alone without a notebook
+- [x] Weighted figures name the weight column
 - [ ] Review with the team. The written question is answerable even before the model is strong
 
 ## Task 10: Fit models against a majority-class reference
+
+**Owner:** Latifah Alsulihem
 
 **Description:** Fit a majority-class reference and any other classifiers on the train split, using the main inputs named in `reports/contract.md`. Model type is not fixed. Score every model on the validation split. Record how many rows were fit and how many were left out.
 
 **Acceptance criteria:**
 
-- [ ] Training rows come from `split == train` joined to the cleaned table
-- [ ] `reports/metrics_validation.csv` has one row per model, including the majority-class reference, with macro F1 and per-class recall
-- [ ] Each fitted model is saved under `models/`
-- [ ] The metrics record how many rows were fit and how many were left out
-- [ ] The test split is not read
+- [x] Training rows come from `split == train` joined to the cleaned table
+- [x] `reports/metrics_validation.csv` has one row per model, including the majority-class reference, with macro F1 and per-class recall
+- [x] Each fitted model is saved under `models/`
+- [x] The metrics record how many rows were fit and how many were left out
+- [x] The test split is not read
 
 **Verification:**
 
-- [ ] Tests pass: `python -m pytest tests/test_metrics.py` for the metric helper on a tiny hand-built example
-- [ ] Manual check: rerunning training does not change `split.csv`
+- [x] Tests pass: `python -m pytest tests/test_metrics.py` for the metric helper on a tiny hand-built example
+- [x] Manual check: rerunning training does not change `split.csv`
 
 **Dependencies:** Task 5, Task 6
 
@@ -296,18 +304,20 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Task 11: Compare models and name the chosen one
 
+**Owner:** Latifah Alsulihem
+
 **Description:** Compare the models from Task 10 on the same rows, main inputs, and validation metric. Further models may be added. Model type is not fixed. The chosen model is the one with the highest validation macro F1.
 
 **Acceptance criteria:**
 
-- [ ] Every compared model uses the same train rows and the same main inputs
-- [ ] `reports/model_comparison.md` lists each model, including the majority-class reference, with validation macro F1, and names the chosen model
-- [ ] The test split is still unread
+- [x] Every compared model uses the same train rows and the same main inputs
+- [x] `reports/model_comparison.md` lists each model, including the majority-class reference, with validation macro F1, and names the chosen model
+- [x] The test split is still unread
 
 **Verification:**
 
-- [ ] Manual check: the comparison table matches `reports/metrics_validation.csv`
-- [ ] Manual check: the chosen model is the highest validation macro F1; if that is the majority-class reference, the write-up says so
+- [x] Manual check: the comparison table matches `reports/metrics_validation.csv`
+- [x] Manual check: the chosen model is the highest validation macro F1; if that is the majority-class reference, the write-up says so
 
 **Dependencies:** Task 10
 
@@ -374,7 +384,7 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 ## Checkpoint: Model
 
-- [ ] The chosen model is the highest validation macro F1, and the comparison says whether it beats the majority-class reference
+- [x] The chosen model is the highest validation macro F1, and the comparison says whether it beats the majority-class reference
 - [ ] `python -m diabetes_risk.train` rewrites the model and `reports/metrics.json`
 - [ ] Test metrics are produced once, with the flag, and set aside for Task 14
 - [ ] Review with the team before writing the results page

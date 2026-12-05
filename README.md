@@ -25,10 +25,14 @@ The data are a U.S. government work in the public domain. Cite CDC when the resu
 
 - Abdulaziz -/owAziz
 - Latifah Alsulihem -/ISLatifahAlsulihem
+- Bandar Alshahrani -/bandar345
+- Abdulmalk Alnajem -/AbdulmalkNaj
+- Latifa Aljbali -/laajbali
+- Nasser Abanmy
 
 ## 4. Status
 
-Dataset selected. The project layout and the analysis contract are in place. Modeling has not started.
+The layout, contract, cleaned table, descriptive charts, and diabetes-type table are in place. The week-4 numeric table is in `data/processed/features.csv`.
 
 ## 5. Layout
 
@@ -40,8 +44,8 @@ Notebooks are for exploration. Shared code belongs in `src/diabetes_risk/`.
 | --- | --- |
 | `notebooks/` | A new notebook: plots, questions, and error review |
 | `src/diabetes_risk/` | A new shared function: loading, cleaning, the split, training, and evaluation |
-| `data/raw/` | The CDC file, unchanged. Git ignores this folder. |
-| `data/processed/` | Tables produced by scripts. Git ignores this folder. |
+| `data/raw/` | The CDC file, unchanged. Git ignores this folder because the file is about 1 GB. |
+| `data/processed/` | The 40,000-row modeling table and the frozen split. These files are in git. |
 | `reports/` | The contract, tables, and the short write-up |
 | `reports/figures/` | Saved figures |
 | `models/` | Saved models. Git ignores this folder. |
@@ -52,3 +56,20 @@ Notebooks are for exploration. Shared code belongs in `src/diabetes_risk/`.
 - To build the thin Parquet table, place `LLCP2024.XPT` in `data/raw/` and run:
 ```bash
 python src/diabetes_risk/load.py
+```
+
+## Cleaned table and descriptive results
+- To write the cleaned table `data/processed/clean.csv` from the thin table, run:
+```bash
+python src/diabetes_risk/describe.py
+```
+- Data quality and cleaning decisions: [reports/data_quality.md](reports/data_quality.md) (work in `notebooks/01_cleaning.ipynb`)
+- Age, BMI, height, weight, and exercise by diabetes status: [reports/relationships.md](reports/relationships.md) (work in `notebooks/02_relationships.ipynb`)
+- Week 3 exploratory plots: [notebooks/02_eda.ipynb](notebooks/02_eda.ipynb)
+- Week 4 numeric modeling table: [notebooks/03_features.ipynb](notebooks/03_features.ipynb), written to `data/processed/features.csv`
+
+Rebuild that table from the repository root:
+
+```bash
+PYTHONPATH=src python -m diabetes_risk.features
+```

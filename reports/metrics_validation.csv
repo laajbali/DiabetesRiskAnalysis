@@ -1,0 +1,4 @@
+model,macro_f1,accuracy,recall_no_diabetes,recall_prediabetes,recall_diabetes,roc_auc_ovr,train_rows,validation_rows,excluded_rows,missing_target_rows,preprocessing_failure_rows,prediction_failure_rows
+majority_class,0.30341007128910685,0.83525,1.0,0.0,0.0,0.5,24001,8000,0,0,0,0
+logistic_regression,0.39802564052348366,0.604125,0.6137384016761449,0.2578947368421053,0.6054964539007093,0.7239919985468748,24001,8000,0,0,0,0
+random_forest,0.39959192461380955,0.62975,0.6369350493864112,0.11578947368421053,0.6737588652482269,0.7003022518065047,24001,8000,0,0,0,0
