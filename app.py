@@ -10,8 +10,15 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
-
+import joblib
 ROOT = Path(__file__).resolve().parent
+MODEL_PATH = ROOT / "models" / "random_forest.joblib"
+
+@st.cache_resource
+def load_model():
+    return joblib.load(MODEL_PATH)
+
+model = load_model()
 REPORTS = ROOT / "reports"
 LOGO = ROOT / "assets" / "tuwaiq_club_logo.svg"
 THIN_TABLE = ROOT / "data" / "processed" / "brfss2024_thin.parquet"
